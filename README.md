@@ -5,7 +5,7 @@
 - **OpenTodo**: create, read, update, complete and delete tasks; manage projects, labels and comments. It can also be used as a tool by n8n's AI Agent.
 - **OpenTodo Trigger**: start a workflow when tasks or projects change, through a signed OpenTodo webhook that the node creates and removes for you.
 
-The nodes talk only to your own OpenTodo server, through its [HTTP API](https://open-todo.app/docs/api/), with one API token. They need no change on the server. Tested with n8n 2.44 and OpenTodo 0.13.
+The nodes talk only to your own OpenTodo server, through its [HTTP API](https://open-todo.app/docs/api/), with one API token. They need no change on the server. Tested with n8n 2.49 and OpenTodo 0.13 to 1.20.
 
 [Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Trigger](#trigger) · [Examples](#example-workflows) · [AI agents](#ai-agents) · [Limits](#limits) · [Development](#development)
 
@@ -108,8 +108,8 @@ The OpenTodo node can be attached to n8n's **AI Agent** as a tool. Let the model
 
 ## Compatibility
 
-- n8n 2.x (tested in CI with 2.44.7). The trigger needs a self-hosted n8n reachable by your OpenTodo server.
-- OpenTodo 0.13 or later (tested in CI with 0.13.0).
+- n8n 2.x (tested in CI with 2.49.9). The trigger needs a self-hosted n8n reachable by your OpenTodo server.
+- OpenTodo 0.13 or later (tested in CI with 0.13.0 and 1.20.0).
 
 ## Development
 
@@ -123,7 +123,7 @@ npm run test:e2e    # needs Docker: real OpenTodo, and a real n8n with the packe
 npm run dev         # n8n with the nodes loaded, rebuilt on change
 ```
 
-The end-to-end suites start `ghcr.io/pixari/opentodo:0.13.0` (override with `E2E_OT_IMAGE`) and `docker.n8n.io/n8nio/n8n:2.44.7` (`E2E_N8N_IMAGE`); `E2E_KEEP=1` keeps the containers. `tests_e2e/nodes.e2e.test.mts` runs every operation of the node and the trigger's webhook lifecycle and signed deliveries against the server; `tests_e2e/n8n.e2e.test.mts` installs the package into n8n, runs a workflow with `n8n execute`, and checks that an activated trigger receives a signed delivery from OpenTodo and runs its workflow.
+The end-to-end suites start `ghcr.io/opentodoapp/opentodo:1.20.0` (override with `E2E_OT_IMAGE`) and `docker.n8n.io/n8nio/n8n:2.49.9` (`E2E_N8N_IMAGE`); `E2E_KEEP=1` keeps the containers. `tests_e2e/nodes.e2e.test.mts` runs every operation of the node and the trigger's webhook lifecycle and signed deliveries against the server; `tests_e2e/n8n.e2e.test.mts` installs the package into n8n, runs a workflow with `n8n execute`, and checks that an activated trigger receives a signed delivery from OpenTodo and runs its workflow.
 
 ### Releasing
 

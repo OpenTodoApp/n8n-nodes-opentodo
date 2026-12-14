@@ -42,7 +42,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        opentodo: ['0.13.0']
+        include:
+          # The oldest supported release and the latest one.
+          - opentodo: '0.13.0'
+            image: ghcr.io/pixari/opentodo:0.13.0
+          - opentodo: '1.20.0'
+            image: ghcr.io/opentodoapp/opentodo:1.20.0
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -53,9 +58,9 @@ jobs:
       - run: npm run build
       - name: Pull images
         run: |
-          docker pull ghcr.io/pixari/opentodo:${{ matrix.opentodo }}
-          docker pull docker.n8n.io/n8nio/n8n:2.44.7
+          docker pull ${{ matrix.image }}
+          docker pull docker.n8n.io/n8nio/n8n:2.49.9
       - run: npm run test:e2e
         env:
-          E2E_OT_IMAGE: ghcr.io/pixari/opentodo:${{ matrix.opentodo }}
+          E2E_OT_IMAGE: ${{ matrix.image }}
           E2E_PREFIX: ci-e2e

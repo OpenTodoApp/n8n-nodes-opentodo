@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-export const OT_IMAGE = process.env.E2E_OT_IMAGE ?? 'ghcr.io/pixari/opentodo:0.13.0';
+export const OT_IMAGE = process.env.E2E_OT_IMAGE ?? 'ghcr.io/opentodoapp/opentodo:1.20.0';
 export const PREFIX = process.env.E2E_PREFIX ?? 'n8n-ot-e2e';
 export const KEEP = process.env.E2E_KEEP === '1';
 
