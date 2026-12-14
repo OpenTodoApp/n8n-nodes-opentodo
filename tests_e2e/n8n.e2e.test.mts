@@ -32,7 +32,7 @@ import {
 	waitFor,
 } from './support/opentodo.mts';
 
-const N8N_IMAGE = process.env.E2E_N8N_IMAGE ?? 'docker.n8n.io/n8nio/n8n:2.44.7';
+const N8N_IMAGE = process.env.E2E_N8N_IMAGE ?? 'docker.n8n.io/n8nio/n8n:2.49.9';
 const OT_PORT = Number(process.env.E2E_OT_PORT ?? 19311);
 const N8N_PORT = Number(process.env.E2E_N8N_PORT ?? 19312);
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
